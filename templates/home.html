@@ -1,32 +1,21 @@
-<!doctype HTML>
+<!DOCTYPE html>
+<html>
 <head>
-    <title>Home page</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='css/styles.css')}}">
+    <title>Home</title>
 </head>
 <body>
-    <h1>Home page</h1>
-    {%for category,msg in get_flashed_messages(with_categories=true)%}
-        <p class="flash flash-{{category}}">{{msg}}</p>
-    {%endfor%}
 
-    {% if session.get("user_id")   %}
-    <a href="{{url_for("account")}}">Account</a>
-    {% if session.get('role')=='teacher'%}
-    <a href="{{url_for("teacher")}}">Teacher</a>
-    {%endif%}
+    <h1>Welcome to Home Page</h1>
 
-    {% endif%}
+    <!-- ✅ Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p style="color: green;">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
 
-
-    {% if not session.get("user_id") %}
-
-    <p>Click here to <a href="{{url_for('register')}}">Sign Up</a></p>
-    <p>Click here to <a href="{{url_for('login')}}">Sign in</a></p>
-
-    {%endif%}
-    <br>
-
-    <a href="{{url_for("logout")}}">Logout</a>
-    <br>
+    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('register') }}">Register</a>
 
 </body>
+</html>

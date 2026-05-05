@@ -1,35 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Registration page</title>
-    <link rel="stylesheet" href="{{url_for('static',filename='css/styles.css')}}">
+    <title>Register</title>
 </head>
 <body>
-    <h1>Register</h1>
-    {%  for category, msg in get_flashed_messages(with_categories=true) %}
-        <p class="flash flash-{{category}}">{{msg}}</p>
 
-        {% endfor %}
-    <form method="post" action="{{url_for('register')}}">
-        <label for="username">username</label>
-        <input id="username" name="username" required>
+    <h2>Register</h2>
 
-        <label for="password">Password</label>
-        <input id="password" name="password" required>
+    <!-- ✅ Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p style="color: red;">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
 
-        <label for="email">Email address</label>
-        <input id="email" name="email" required>
+    <form method="POST">
+        <input type="text" name="username" placeholder="Username"><br><br>
+        <input type="email" name="email" placeholder="Email"><br><br>
+        <input type="password" name="password" placeholder="Password"><br><br>
 
-        <label for="role">Role</label>
-        <select id="role" name="role">
-            <option value="student"> Student</option>
-            <option value="teacher"> Teacher</option>
+        <select name="role">
+            <option value="student">Student</option>
+            <option value="teacher">Teacher</option>
+        </select><br><br>
 
-        </select>
-        <button type="submit">Sign Up</button>
+        <button type="submit">Register</button>
     </form>
-    
+
 </body>
 </html>

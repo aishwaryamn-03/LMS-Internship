@@ -1,0 +1,66 @@
+<!doctype html>
+
+<html>
+<head>
+    <title>Courses</title>
+</head>
+<body>
+<h1 align="center">Courses</h1>
+
+<!-- Flash Messages -->
+{% for category, msg in get_flashed_messages(with_categories=true) %}
+    <p align="center">{{ msg }}</p>
+{% endfor %}
+
+<hr>
+
+<!-- Navigation -->
+<div>
+    <a href="{{ url_for('home') }}">Back to Home</a>
+
+    {% if session.get('role') == 'teacher' %}
+        | <a href="{{ url_for('add_course') }}">Add Course</a>
+    {% endif %}
+</div>
+
+<hr>
+
+<!-- Course List -->
+{% if courses %}
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+        <tr>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for course in courses %}
+        <tr>
+            <td>{{ course.title }}</td>
+            <td>{{ course.description }}</td>
+            <td>
+                <!-- View -->
+                <a href="{{ url_for('course_details', course_id=course.id) }}">
+                    View
+                </a>
+
+                {% if session.get('role') == 'teacher' %}
+                |
+
+                <!-- Delete with confirmation -->
+                <form action="{{ url_for('delete_course', course_id=course.id) }}" 
+                      method="POST" 
+                      style="display:inline;"
+                      onsubmit="return confirm('Are you sure you want to delete {{ course.title }}?');">
+                    <button type="submit">Delete</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% else %}
+    <p align="center">No courses available.</p>
+{% endif %}
+</body>
+</html>

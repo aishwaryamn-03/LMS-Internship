@@ -1,7 +1,4 @@
-import os
 class Config:
-    SQLALCHEMY_DATABASE_URI=os.environ.get(
-        "SQLALCHEMY_DATABASE_URI",
-         "mysql+mysqlconnector://root:9848%40Mysql@localhost:3306/lmsdb",
-    )
-    SECRET_KEY=os.environ.get("secret_key", "dev-key")
+    SECRET_KEY = "secret123"
+    SQLALCHEMY_DATABASE_URI = "mysql+mysqlconnector://root:Aishwarya%4087@localhost/lms_db"
+    SQLALCHEMY_TRACK_MODIFICATIONS = False

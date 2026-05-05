@@ -1,0 +1,5 @@
+<h1>{{ course.title }}</h1>
+<p>{{ course.description }}</p>
+<p>Instructor: {{ course.instructor }}</p>
+
+<a href="{{ url_for('courses') }}">Back</a>

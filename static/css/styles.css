@@ -1,3 +1,19 @@
-.flash-error {color: red;}
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    text-align: center;
+}
 
-.flash-success {color : green;}
+h1 {
+    color: #2c3e50;
+}
+
+a {
+    text-decoration: none;
+    color: #3498db;
+    font-size: 18px;
+}
+
+a:hover {
+    color: #1d6fa5;
+}
